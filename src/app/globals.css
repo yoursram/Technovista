@@ -69,16 +69,16 @@ html, body {
 }
 
 .glass-card {
-  background: rgba(0, 0, 0, 0.45);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  border: 1px solid rgba(255, 255, 255, 0.04);
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  background: rgba(18, 18, 24, 0.6);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .glass-card:hover {
-  border-color: rgba(217, 4, 11, 0.35);
-  box-shadow: 0 0 25px rgba(217, 4, 11, 0.15);
+  border-color: var(--card-hover-border, rgba(249, 115, 22, 0.45));
+  box-shadow: 0 0 35px var(--card-hover-glow, rgba(249, 115, 22, 0.28)), inset 0 0 12px var(--card-hover-inner, rgba(249, 115, 22, 0.08));
 }
 
 /* Hologram Effects */
@@ -144,13 +144,57 @@ html, body {
   animation: spin-counterclockwise 3s linear infinite;
 }
 .animate-pulse-glow {
-  animation: pulse-glow 3s ease-in-out infinite;
+  animation: pulse-glow 3.5s ease-in-out infinite;
 }
 
-/* Background grid details */
+/* Side Glow Dynamic Floating Animations */
+@keyframes float-glow-left {
+  0%, 100% {
+    opacity: 0.04;
+    transform: scale(1) translateY(0px) rotate(0deg);
+  }
+  50% {
+    opacity: 0.08;
+    transform: scale(1.1) translateY(-15px) rotate(5deg);
+  }
+}
+@keyframes float-glow-right {
+  0%, 100% {
+    opacity: 0.05;
+    transform: scale(1) translateY(0px) rotate(0deg);
+  }
+  50% {
+    opacity: 0.1;
+    transform: scale(1.1) translateY(15px) rotate(-5deg);
+  }
+}
+.pulse-ambient-left {
+  animation: float-glow-left 12s ease-in-out infinite;
+}
+.pulse-ambient-right {
+  animation: float-glow-right 15s ease-in-out infinite;
+}
+
+/* Background grid details - Updated to Orange */
 .bg-radar {
-  background-image: radial-gradient(circle, rgba(217, 4, 11, 0.08) 1px, transparent 1px);
+  background-image: radial-gradient(circle, rgba(249, 115, 22, 0.05) 1px, transparent 1px);
   background-size: 40px 40px;
+}
+
+/* Tech Grid Overlay Pattern */
+.tech-grid-overlay {
+  background-size: 48px 48px;
+  background-image: 
+    linear-gradient(to right, rgba(255, 255, 255, 0.012) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.012) 1px, transparent 1px);
+}
+
+/* Silver Metallic Text Gradient */
+.text-gradient-silver {
+  background: linear-gradient(to bottom, #ffffff 40%, #cccccc 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 2px 8px rgba(255, 255, 255, 0.08));
 }
 
 /* Marvel Cinematic Upgrades */

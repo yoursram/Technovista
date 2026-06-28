@@ -24,42 +24,42 @@ const sponsors: Sponsor[] = [
     name: "STARK INDUSTRIES",
     type: "Arc Tech & Web Construction Division",
     icon: <RiFlashlightFill />,
-    accent: "#A11217", // Metallic Red
+    accent: "#f97316", // Iron Man Orange
     desc: "Tactical armor engineering & clean power logistics."
   },
   {
     name: "PYM TECHNOLOGIES",
     type: "Quantum Particle Research Lab",
     icon: <RiHardDrive3Line />,
-    accent: "#850307", // Deep Red
+    accent: "#ff6d00", // Pym Orange
     desc: "Dimensional storage architecture & computing."
   },
   {
     name: "WAKANDA DESIGN GROUP",
     type: "Vibranium Infrastructure Matrix",
     icon: <RiThunderstormsLine />,
-    accent: "#500002", // Dark Red
+    accent: "#2563eb", // Wakanda Blue
     desc: "Premium cybernetic shielding and nano-tech development."
   },
   {
     name: "OSCORP INDUSTRIES",
     type: "Synthetic Biology & Web Optics Division",
     icon: <RiRocketLine />,
-    accent: "#d9040b", // Bright Stark Red
+    accent: "#3b82f6", // Oscorp Blue
     desc: "Autonomous hover flight arrays & mechanical webs."
   },
   {
     name: "RAND ENTERPRISES",
     type: "Global Financial Cryptography",
     icon: <RiGlobeLine />,
-    accent: "#A11217", // Metallic Red
+    accent: "#f97316", // Rand Orange
     desc: "Secured decentralized block networks and logistics."
   },
   {
     name: "ROXXON OIL",
     type: "Geothermal Power Node Matrix",
     icon: <RiCodeSSlashLine />,
-    accent: "#d9040b", // Bright Stark Red
+    accent: "#2563eb", // Roxxon Blue
     desc: "Deep core matrix algorithms & pipeline safety."
   }
 ];
@@ -78,14 +78,14 @@ export default function Sponsors() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
-            className="font-boska text-5xl md:text-7xl font-bold tracking-tight text-white uppercase"
+            className="font-boska text-6xl md:text-8xl font-bold tracking-tight text-gradient-silver uppercase"
           >
             CONGLOMERATE ALLIES
           </motion.h2>
-          <p className="font-stardom text-white/70 text-sm uppercase tracking-widest mt-2">
+          <p className="font-stardom text-white/70 text-base uppercase tracking-widest mt-2">
             Alliance Faction Backers
           </p>
-          <div className="w-24 h-1 bg-[#850307] mx-auto mt-4 shadow-[0_0_8px_#850307]" />
+          <div className="w-24 h-1 bg-[#f97316] mx-auto mt-4 shadow-[0_0_8px_#f97316]" />
         </div>
 
         {/* Sponsor Cards Grid */}
@@ -108,7 +108,8 @@ export default function Sponsors() {
               className="glass-card p-6 rounded-2xl border flex flex-col justify-between h-56 relative group cursor-pointer transition-all duration-300"
               style={{ 
                 transformStyle: "preserve-3d",
-                borderColor: hoveredIndex === idx ? `${s.accent}44` : "rgba(255, 255, 255, 0.05)"
+                borderColor: hoveredIndex === idx ? `${s.accent}55` : "rgba(255, 255, 255, 0.08)",
+                boxShadow: hoveredIndex === idx ? `0 0 35px ${s.accent}22, inset 0 0 12px ${s.accent}0a` : "none"
               }}
             >
               {/* Glow accent */}
@@ -132,7 +133,7 @@ export default function Sponsors() {
               
               <div className="flex justify-between items-start">
                 <div 
-                  className="w-12 h-12 rounded-lg flex items-center justify-center text-2xl border transition-all duration-300"
+                  className="w-12 h-12 rounded-lg flex items-center justify-center text-3xl border transition-all duration-300"
                   style={{ 
                     color: s.accent,
                     borderColor: `${s.accent}33`,
@@ -141,25 +142,25 @@ export default function Sponsors() {
                 >
                   {s.icon}
                 </div>
-                <span className="font-mono text-[9px] text-gray-500 tracking-wider">
+                <span className="font-mono text-xs text-gray-500 tracking-wider">
                   HUD SYSTEM // ACTIVE
                 </span>
               </div>
 
               <div>
                 <h3 
-                  className="font-stardom text-lg text-white mb-1 transition-colors duration-300"
+                  className="font-stardom text-xl sm:text-2xl text-white mb-1 transition-colors duration-300"
                   style={{ color: hoveredIndex === idx ? s.accent : "#ffffff" }}
                 >
                   {s.name}
                 </h3>
                 <p 
-                  className="font-switzer text-[10px] uppercase tracking-wider mb-2 transition-colors duration-300"
+                  className="font-switzer text-xs uppercase tracking-wider mb-2 transition-colors duration-300"
                   style={{ color: s.accent }}
                 >
                   {s.type}
                 </p>
-                <p className="font-switzer text-gray-400 text-xs leading-relaxed">
+                <p className="font-switzer text-gray-300 text-sm sm:text-base leading-relaxed">
                   {s.desc}
                 </p>
               </div>

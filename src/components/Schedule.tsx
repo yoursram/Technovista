@@ -16,35 +16,35 @@ const day1Schedule: ScheduleItem[] = [
     time: "09:00 AM",
     title: "OPERATIVE REGISTRATION",
     sub: "S.H.I.E.L.D. Clearance Protocol",
-    desc: "Verification of credentials and distribution of tactical access keys.",
+    desc: "Operative verification and access badge synchronization.",
     status: "COMPLETED"
   },
   {
     time: "10:00 AM",
     title: "INITIATION CEREMONY",
     sub: "Arc Reactor Keynote",
-    desc: "Launch address, structural overview, and activation of target simulation databases.",
+    desc: "Activation of the simulation core and welcome keynote briefings.",
     status: "COMPLETED"
   },
   {
     time: "11:30 AM",
     title: "STARK HACKATHON LAUNCH",
     sub: "Omega-Level Matrix Assembly",
-    desc: "24-hour sprint begins. Teams start developing secure, high-capacity, real-time products.",
+    desc: "Initiation of the 24-hour rapid development matrix sprint.",
     status: "ACTIVE"
   },
   {
     time: "02:00 PM",
     title: "MYSTIC AI QUEST PHASE 01",
     sub: "Sorcerer-Supreme Dimension Training",
-    desc: "Ingestion of dataset matrices and model architecture builds. Portal diagnostics run.",
+    desc: "Data matrix ingestion and model building operations.",
     status: "ACTIVE"
   },
   {
     time: "04:30 PM",
     title: "WEB DEBUG MATRIX",
     sub: "Spider-Web Bug Sweep",
-    desc: "Time-critical debugging race. Correct syntax leaks and resolve memory block limits.",
+    desc: "Time-critical firewall code repair and memory leak resolution.",
     status: "UPCOMING"
   }
 ];
@@ -54,28 +54,28 @@ const day2Schedule: ScheduleItem[] = [
     time: "09:30 AM",
     title: "SHIELD GUEST LECTURES",
     sub: "Captain America Leadership Forum",
-    desc: "Keynotes from industry leaders regarding cybersecurity command grids and quantum dev ops.",
+    desc: "Expert security sessions on neural command grids and quantum dev ops.",
     status: "UPCOMING"
   },
   {
     time: "11:30 AM",
     title: "MJOLNIR CODE FEST",
     sub: "Worthiness Test Execution",
-    desc: "Rapid algorithmic sorting problems. Run clean, scalable solutions under intense test parameters.",
+    desc: "Algorithmic optimization and spatial complexity battles.",
     status: "UPCOMING"
   },
   {
     time: "02:00 PM",
     title: "STEALTH DATA DETECTIVE",
     sub: "Black-Widow Intelligence Sweep",
-    desc: "Decrypting secret codes, searching log patterns, and parsing encrypted capture-the-flag files.",
+    desc: "Cryptographic capture-the-flag intelligence sweep.",
     status: "UPCOMING"
   },
   {
     time: "04:00 PM",
     title: "VAULT CLOSING CEREMONY",
     sub: "Vibranium Prize Distributions",
-    desc: "Evaluation scoring finalized. Deciding the winners and awarding the cash prizes.",
+    desc: "Scoring finalization, dossier reviews, and prize distributions.",
     status: "UPCOMING"
   }
 ];
@@ -141,11 +141,11 @@ export default function Schedule() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
-            className="font-boska text-5xl md:text-7xl font-bold tracking-tight text-white uppercase"
+            className="font-boska text-6xl md:text-8xl font-bold tracking-tight text-gradient-silver uppercase"
           >
             MISSION TIMELINE
           </motion.h2>
-          <p className="font-stardom text-white/70 text-sm uppercase tracking-widest mt-2">
+          <p className="font-stardom text-white/70 text-base uppercase tracking-widest mt-2">
             Sorcerer Supreme Operations Matrix
           </p>
           <div className="w-24 h-1 bg-[#f97316] mx-auto mt-4 shadow-[0_0_8px_#f97316]" />
@@ -157,7 +157,7 @@ export default function Schedule() {
             <button
               key={day}
               onClick={() => setActiveDay(day)}
-              className="px-8 py-3 rounded-xl font-stardom text-sm tracking-[0.25em] uppercase transition-all duration-500 relative border cursor-pointer select-none"
+              className="px-8 py-3 rounded-xl font-stardom text-base tracking-[0.25em] uppercase transition-all duration-500 relative border cursor-pointer select-none"
               style={{
                 borderColor: activeDay === day ? "#f97316" : "rgba(255, 255, 255, 0.1)",
                 color: activeDay === day ? "#f97316" : "#9ca3af",
@@ -207,10 +207,10 @@ export default function Schedule() {
                   <div className="w-full md:w-1/2 md:px-12 pl-16 pr-4 md:text-right hidden md:block">
                     {idx % 2 === 0 ? (
                       <div className="pt-2">
-                        <span className="font-stardom text-xl text-[#f97316] tracking-wider drop-shadow-[0_0_6px_rgba(249,115,22,0.35)]">
+                        <span className="font-stardom text-2xl text-[#f97316] tracking-wider drop-shadow-[0_0_6px_rgba(249,115,22,0.35)]">
                           {item.time}
                         </span>
-                        <div className="text-[10px] font-mono text-gray-500 mt-1 uppercase tracking-widest">
+                        <div className="text-xs font-mono text-gray-500 mt-1 uppercase tracking-widest">
                           STATUS // {item.status}
                         </div>
                       </div>
@@ -220,7 +220,7 @@ export default function Schedule() {
                   {/* Event card box */}
                   <div className="w-full md:w-1/2 md:px-12 pl-16 pr-4">
                     <div 
-                      className="p-6 rounded-2xl border relative overflow-hidden group hover:shadow-[0_0_20px_rgba(249,115,22,0.15)] transition-all duration-500"
+                      className="p-6 rounded-2xl border relative overflow-hidden group hover:border-[#f97316]/55 hover:shadow-[0_0_35px_rgba(249,115,22,0.38),inset_0_0_12px_rgba(249,115,22,0.08)] transition-all duration-500"
                       style={{
                         background: "linear-gradient(135deg, rgba(10, 8, 8, 0.85) 0%, rgba(20, 16, 16, 0.9) 100%)",
                         borderColor: "rgba(249, 115, 22, 0.15)"
@@ -237,21 +237,21 @@ export default function Schedule() {
                       
                       {/* Mobile view time placement */}
                       <div className="md:hidden mb-2 flex items-center justify-between">
-                        <span className="font-stardom text-base text-[#f97316]">
+                        <span className="font-stardom text-lg text-[#f97316]">
                           {item.time}
                         </span>
-                        <span className="font-mono text-[8px] text-gray-500 uppercase">
+                        <span className="font-mono text-[9px] text-gray-500 uppercase">
                           {item.status}
                         </span>
                       </div>
 
-                      <span className="font-switzer text-[9px] uppercase tracking-widest text-[#f97316] font-bold block mb-1">
+                      <span className="font-switzer text-xs uppercase tracking-widest text-[#f97316] font-bold block mb-1">
                         {item.sub}
                       </span>
-                      <h3 className="font-stardom text-lg text-white mb-2 tracking-wider group-hover:text-[#f97316] transition-colors duration-300">
+                      <h3 className="font-stardom text-xl sm:text-2xl text-white mb-2 tracking-wider group-hover:text-[#f97316] transition-colors duration-300">
                         {item.title}
                       </h3>
-                      <p className="font-switzer text-gray-400 text-xs leading-relaxed relative z-10">
+                      <p className="font-switzer text-gray-300 text-sm sm:text-base leading-relaxed relative z-10">
                         {item.desc}
                       </p>
                     </div>
@@ -261,10 +261,10 @@ export default function Schedule() {
                   <div className="w-full md:w-1/2 md:px-12 pl-16 pr-4 text-left hidden md:block">
                     {idx % 2 !== 0 ? (
                       <div className="pt-2">
-                        <span className="font-stardom text-xl text-[#f97316] tracking-wider drop-shadow-[0_0_6px_rgba(249,115,22,0.35)]">
+                        <span className="font-stardom text-2xl text-[#f97316] tracking-wider drop-shadow-[0_0_6px_rgba(249,115,22,0.35)]">
                           {item.time}
                         </span>
-                        <div className="text-[10px] font-mono text-gray-500 mt-1 uppercase tracking-widest">
+                        <div className="text-xs font-mono text-gray-500 mt-1 uppercase tracking-widest">
                           STATUS // {item.status}
                         </div>
                       </div>

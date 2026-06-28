@@ -3,6 +3,7 @@
 import React, { useState, useRef, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
+import { useLenis } from "lenis/react";
 import { 
   RiFlashlightLine, 
   RiStarLine, 
@@ -32,10 +33,10 @@ const events: EventData[] = [
     title: "Stark Hackathon",
     hero: "Iron Man",
     tagline: "Build the Future in 24 Hours.",
-    desc: "Develop secure, high-capacity, real-time products. Assemble in teams, ingest specifications, design your database architectures, and build complete systems from scratch.",
+    desc: "Build secure, real-time system architectures and deploy working products in a 24-hour team sprint.",
     imagePath: "/events/ironman.jpg",
-    accentColor: "#f97316", // Orange/Amber
-    glowColor: "rgba(249, 115, 22, 0.4)",
+    accentColor: "#e53e3e", // Stark Crimson Red
+    glowColor: "rgba(229, 62, 62, 0.45)",
     icon: <RiFlashlightLine />
   },
   {
@@ -44,10 +45,10 @@ const events: EventData[] = [
     title: "Mystic AI Quest",
     hero: "Doctor Strange",
     tagline: "We saw 14,005 futures. Build the best model.",
-    desc: "Ingest datasets, clean raw entries, build machine learning models, and optimize validation loss coordinates. Portal diagnostics and logic accuracy scores run in real-time.",
+    desc: "Analyze complex datasets, train high-accuracy machine learning models, and secure the leaderboard.",
     imagePath: "/events/doctorstrange.jpg",
-    accentColor: "#FF6D00", // Strange Orange
-    glowColor: "rgba(255, 109, 0, 0.4)",
+    accentColor: "#ff7a00", // Strange Orange
+    glowColor: "rgba(255, 122, 0, 0.45)",
     icon: <RiStarLine />
   },
   {
@@ -56,10 +57,10 @@ const events: EventData[] = [
     title: "Web Debug Matrix",
     hero: "Spider-Man",
     tagline: "Every Bug Has a Weakness.",
-    desc: "Time-critical debugging race. Review code listings, identify syntax leaks, correct memory buffer coordinates, and resolve nested loop anomalies under intense test vectors.",
+    desc: "Race against the clock to squash bugs, solve memory leaks, and repair code firewalls.",
     imagePath: "/events/spiderman.jpg",
-    accentColor: "#f97316", // Orange
-    glowColor: "rgba(249, 115, 22, 0.4)",
+    accentColor: "#3182ce", // Spidey Blue
+    glowColor: "rgba(49, 130, 206, 0.45)",
     icon: <RiBugLine />
   },
   {
@@ -68,10 +69,10 @@ const events: EventData[] = [
     title: "Stealth Crypt",
     hero: "Black Panther",
     tagline: "Wakanda Forever. Code Forever.",
-    desc: "Cybersecurity capture-the-flag (CTF) operation. Decrypt custom hash matrices, search logs patterns, and hack local access grids to capture secret flags.",
+    desc: "Intercept vibration logs, decrypt security matrices, and capture hidden files.",
     imagePath: "/events/black panther.jpg",
-    accentColor: "#f97316", // Orange
-    glowColor: "rgba(249, 115, 22, 0.4)",
+    accentColor: "#805ad5", // Black Panther Purple
+    glowColor: "rgba(128, 90, 213, 0.45)",
     icon: <RiSpyLine />
   },
   {
@@ -80,10 +81,10 @@ const events: EventData[] = [
     title: "Mjolnir Code Fest",
     hero: "Thor",
     tagline: "Write Code Worthy of Mjolnir.",
-    desc: "Competitive programming marathon. Solve rapid algorithmic puzzles, optimize spatial complexity scores, and write lightning-fast compiled code worthy of Mjolnir.",
+    desc: "Solve complex algorithmic puzzles and write lightning-fast optimized code.",
     imagePath: "/events/thor.jpg",
-    accentColor: "#f97316", // Orange
-    glowColor: "rgba(249, 115, 22, 0.4)",
+    accentColor: "#00e5ff", // Thor Cyan
+    glowColor: "rgba(0, 229, 255, 0.45)",
     icon: <RiCompass3Line />
   },
   {
@@ -92,10 +93,10 @@ const events: EventData[] = [
     title: "Shield Summit",
     hero: "Captain America",
     tagline: "Learn from the Legends.",
-    desc: "Gain strategic insights from industry legends and chief system engineers. Keynote discussions touch upon global cybersecurity nets and quantum engineering futures.",
+    desc: "Keynote briefings and leadership strategies from top cybersecurity and systems engineers.",
     imagePath: "/events/captainamerica.jpg",
-    accentColor: "#f97316", // Orange
-    glowColor: "rgba(249, 115, 22, 0.4)",
+    accentColor: "#2b6cb0", // Captain America Blue
+    glowColor: "rgba(43, 108, 176, 0.45)",
     icon: <RiShieldLine />
   }
 ];
@@ -103,47 +104,208 @@ const events: EventData[] = [
 export default function EventHub() {
   const [activeIndex, setActiveIndex] = useState(0);
   const [isThrottled, setIsThrottled] = useState(false);
-  const sectionRef = useRef<HTMLElement>(null);
+  const [isLocked, setIsLocked] = useState(false);
+  const [isCardHovered, setIsCardHovered] = useState(false);
   
+  const sectionRef = useRef<HTMLElement>(null);
+  const gridRef = useRef<HTMLDivElement>(null);
+  const touchStartYRef = useRef<number | null>(null);
+  const lockEligibleRef = useRef(true);
+  
+  const lenis = useLenis();
   const activeEvent = events[activeIndex];
-  const itemHeight = 76; // height of each vertical dial text row (px)
+  const itemHeight = 84; // height of each vertical dial text row (px)
   const rotation = activeIndex * 12; // 12 degrees rotation per item
 
-  // Native wheel listener to hijack body scroll and transition dial seamlessly
+  // Native scroll ref synchronizers to prevent stale closure in event hooks
   const scrollStateRef = useRef({ activeIndex, isThrottled });
+  const isLockedRef = useRef(isLocked);
+
   useEffect(() => {
     scrollStateRef.current = { activeIndex, isThrottled };
   }, [activeIndex, isThrottled]);
+
+  useEffect(() => {
+    isLockedRef.current = isLocked;
+  }, [isLocked]);
+
+  // Hook into Lenis scroll to check if the center of the grid aligns with the viewport center
+  useLenis((lenisInstance) => {
+    const grid = gridRef.current;
+    if (!grid) return;
+
+    const rect = grid.getBoundingClientRect();
+    const viewportHeight = window.innerHeight;
+    const gridCenter = rect.top + rect.height / 2;
+    const viewportCenter = viewportHeight / 2;
+    const distanceToCenter = Math.abs(gridCenter - viewportCenter);
+
+    // If we've scrolled away, reset lock eligibility so it can lock when we return
+    if (distanceToCenter > 150) {
+      lockEligibleRef.current = true;
+    }
+
+    // Snaps and locks scrolling only when the interactive grid center aligns with viewport center (excluding title)
+    if (distanceToCenter < 30 && lockEligibleRef.current && !isLockedRef.current) {
+      setIsLocked(true);
+      lockEligibleRef.current = false;
+      
+      lenisInstance.stop();
+      lenisInstance.scrollTo(grid, { 
+        offset: -((viewportHeight - rect.height) / 2),
+        duration: 0.6,
+        easing: (t) => 1 - Math.pow(1 - t, 4)
+      });
+    }
+  });
 
   useEffect(() => {
     const section = sectionRef.current;
     if (!section) return;
 
     const handleNativeWheel = (e: WheelEvent) => {
-      const { activeIndex: currIdx, isThrottled: throttled } = scrollStateRef.current;
-      
+      // Allow standard page scrolling to occur if we are not locked
+      if (!isLockedRef.current) return;
+
       // Filter out micro-scroll events
       if (Math.abs(e.deltaY) < 15) return;
       
       const scrollingDown = e.deltaY > 0;
+      const { activeIndex: currIdx, isThrottled: throttled } = scrollStateRef.current;
       const isAtBoundary = scrollingDown 
         ? currIdx === events.length - 1 
         : currIdx === 0;
 
-      // If we are at the boundary (first event scrolling up, or last event scrolling down),
-      // allow default browser/Lenis smooth scrolling to occur.
+      // Release page lock at boundaries and let normal scroll flow continue
       if (isAtBoundary) {
+        setIsLocked(false);
+        lockEligibleRef.current = false;
+        lenis?.start();
         return;
       }
 
-      // Otherwise, prevent main window scroll and stop bubbling to smooth scroll wrappers (Lenis)
+      // Intercept and absorb scrolling inputs
       e.preventDefault();
       e.stopPropagation();
 
       if (throttled) return;
 
+      const grid = gridRef.current;
+      if (grid) {
+        const rect = grid.getBoundingClientRect();
+        lenis?.stop();
+        lenis?.scrollTo(grid, { 
+          offset: -((window.innerHeight - rect.height) / 2), 
+          duration: 0.5 
+        });
+      }
+
       setIsThrottled(true);
-      setTimeout(() => setIsThrottled(false), 350); // 350ms throttle (fast and responsive)
+      setTimeout(() => setIsThrottled(false), 600); // 600ms throttle to prevent accidental skipping
+
+      if (scrollingDown) {
+        setActiveIndex((prev) => Math.min(prev + 1, events.length - 1));
+      } else {
+        setActiveIndex((prev) => Math.max(prev - 1, 0));
+      }
+    };
+
+    const handleTouchStart = (e: TouchEvent) => {
+      touchStartYRef.current = e.touches[0].clientY;
+    };
+
+    const handleTouchMove = (e: TouchEvent) => {
+      if (!isLockedRef.current) return;
+
+      if (touchStartYRef.current === null) return;
+
+      const deltaY = touchStartYRef.current - e.touches[0].clientY;
+      
+      // Ignore subtle/micro swipes
+      if (Math.abs(deltaY) < 40) return;
+
+      const scrollingDown = deltaY > 0;
+      const { activeIndex: currIdx, isThrottled: throttled } = scrollStateRef.current;
+      const isAtBoundary = scrollingDown 
+        ? currIdx === events.length - 1 
+        : currIdx === 0;
+
+      // Reset touch coordinates so only one advance is triggered per gesture
+      touchStartYRef.current = null;
+
+      if (isAtBoundary) {
+        setIsLocked(false);
+        lockEligibleRef.current = false;
+        lenis?.start();
+        return;
+      }
+
+      e.preventDefault();
+      e.stopPropagation();
+
+      if (throttled) return;
+
+      const grid = gridRef.current;
+      if (grid) {
+        const rect = grid.getBoundingClientRect();
+        lenis?.stop();
+        lenis?.scrollTo(grid, { 
+          offset: -((window.innerHeight - rect.height) / 2), 
+          duration: 0.5 
+        });
+      }
+
+      setIsThrottled(true);
+      setTimeout(() => setIsThrottled(false), 600);
+
+      if (scrollingDown) {
+        setActiveIndex((prev) => Math.min(prev + 1, events.length - 1));
+      } else {
+        setActiveIndex((prev) => Math.max(prev - 1, 0));
+      }
+    };
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (!isLockedRef.current) return;
+
+      const isPageUp = e.key === "PageUp";
+      const isPageDown = e.key === "PageDown";
+      const isArrowUp = e.key === "ArrowUp";
+      const isArrowDown = e.key === "ArrowDown";
+      const isSpace = e.key === " " || e.key === "Spacebar";
+
+      if (!isPageUp && !isPageDown && !isArrowUp && !isArrowDown && !isSpace) return;
+
+      const scrollingDown = isArrowDown || isPageDown || isSpace;
+      const { activeIndex: currIdx, isThrottled: throttled } = scrollStateRef.current;
+      const isAtBoundary = scrollingDown 
+        ? currIdx === events.length - 1 
+        : currIdx === 0;
+
+      if (isAtBoundary) {
+        setIsLocked(false);
+        lockEligibleRef.current = false;
+        lenis?.start();
+        return;
+      }
+
+      e.preventDefault();
+      e.stopPropagation();
+
+      if (throttled) return;
+
+      const grid = gridRef.current;
+      if (grid) {
+        const rect = grid.getBoundingClientRect();
+        lenis?.stop();
+        lenis?.scrollTo(grid, { 
+          offset: -((window.innerHeight - rect.height) / 2), 
+          duration: 0.5 
+        });
+      }
+
+      setIsThrottled(true);
+      setTimeout(() => setIsThrottled(false), 600);
 
       if (scrollingDown) {
         setActiveIndex((prev) => Math.min(prev + 1, events.length - 1));
@@ -153,16 +315,24 @@ export default function EventHub() {
     };
 
     section.addEventListener("wheel", handleNativeWheel, { passive: false });
+    section.addEventListener("touchstart", handleTouchStart, { passive: true });
+    section.addEventListener("touchmove", handleTouchMove, { passive: false });
+    window.addEventListener("keydown", handleKeyDown, { passive: false });
+
     return () => {
       section.removeEventListener("wheel", handleNativeWheel);
+      section.removeEventListener("touchstart", handleTouchStart);
+      section.removeEventListener("touchmove", handleTouchMove);
+      window.removeEventListener("keydown", handleKeyDown);
+      lenis?.start();
     };
-  }, []);
+  }, [lenis]);
 
   return (
     <section 
       ref={sectionRef}
       id="events" 
-      className="relative py-24 overflow-hidden select-none bg-black"
+      className="relative py-32 sm:py-36 overflow-hidden select-none bg-transparent"
     >
       
       {/* Diffused emissive radial glow reflecting the active event's theme color */}
@@ -176,11 +346,11 @@ export default function EventHub() {
       <div className="max-w-7xl mx-auto px-6 relative z-10">
         
         {/* Section Heading with Brand Orange Styling */}
-        <div className="mb-16 text-center lg:text-left">
-          <span className="font-mono text-[9px] uppercase tracking-widest text-[#f97316]">
+        <div className="mb-20 text-center lg:text-left">
+          <span className="font-mono text-xs uppercase tracking-widest text-[#f97316]">
             TACTICAL GRID DATABASE // DIRECTIVES
           </span>
-          <h2 className="font-boska text-5xl md:text-7xl font-bold tracking-tight text-white uppercase mt-1">
+          <h2 className="font-boska text-6xl md:text-8xl font-bold tracking-tight text-gradient-silver uppercase mt-1">
             MISSIONS HUB
           </h2>
           <div className="w-16 h-1 bg-[#f97316] mt-4 shadow-[0_0_8px_#f97316] mx-auto lg:mx-0" />
@@ -189,20 +359,51 @@ export default function EventHub() {
         {/* ========================================================
             1. DESKTOP VIEW: Snapping Circular Dial & Float Card
             ======================================================== */}
-        <div className="hidden lg:grid grid-cols-5 gap-12 items-center min-h-[520px]">
+        <div ref={gridRef} className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-center min-h-[550px]">
           
           {/* Left Column: Snapping Circular Dial list */}
-          <div className="col-span-2 relative flex flex-col items-start justify-center h-[420px] w-full">
+          <div className="col-span-1 lg:col-span-6 relative flex flex-col justify-center h-[360px] lg:h-[420px] w-full z-10 pl-[120px] lg:pl-[200px]">
             
-            {/* The Leftmost Circular Dial (SVG mechanical radar display) */}
+            {/* The Leftmost Circular Dial (SVG mechanical radar display) positioned absolutely relative to this container */}
             <div 
-              className="absolute top-1/2 -translate-y-1/2 w-[500px] h-[500px] pointer-events-none select-none z-0 hidden lg:block"
-              style={{ left: "-380px" }}
+              className="absolute top-1/2 -translate-y-1/2 w-[380px] h-[380px] lg:w-[550px] lg:h-[550px] pointer-events-none select-none z-0 left-[-210px] lg:left-[-320px]"
             >
               <svg 
                 className="w-full h-full fill-none overflow-visible" 
                 viewBox="0 0 500 500"
               >
+                {/* 1. Tightly packed concentric record grooves on the left - matching reference image */}
+                {Array.from({ length: 45 }).map((_, i) => (
+                  <circle
+                    key={`groove-${i}`}
+                    cx="250"
+                    cy="250"
+                    r={150 + i * 5}
+                    stroke={`${activeEvent.accentColor}06`}
+                    strokeWidth="0.8"
+                    className="transition-colors duration-500"
+                  />
+                ))}
+
+                {/* 2. Concentric glowing support rings */}
+                <circle
+                  cx="250"
+                  cy="250"
+                  r="280"
+                  stroke={`${activeEvent.accentColor}1A`}
+                  strokeWidth="1.2"
+                  className="transition-colors duration-500"
+                />
+                <circle
+                  cx="250"
+                  cy="250"
+                  r="220"
+                  fill={`${activeEvent.accentColor}03`}
+                  stroke={`${activeEvent.accentColor}10`}
+                  strokeWidth="1.0"
+                  className="transition-colors duration-500"
+                />
+
                 {/* Rotating group around the true center (250, 250) of the SVG viewport */}
                 <g 
                   style={{
@@ -300,17 +501,27 @@ export default function EventHub() {
               </svg>
             </div>
 
-            {/* Fixed Center Indicator Bracket (— 01 ]) */}
+            {/* Fixed Center Indicator Line and Bracket - matching reference image */}
             <div 
-              className="absolute left-[90px] top-1/2 -translate-y-1/2 pointer-events-none z-20 font-mono text-xs tracking-widest flex items-center transition-colors duration-500"
+              className="absolute top-1/2 -translate-y-1/2 pointer-events-none z-20 font-mono flex items-center transition-all duration-500 left-[20px] lg:left-[40px]"
               style={{ 
                 color: activeEvent.accentColor,
-                textShadow: `0 0 10px ${activeEvent.accentColor}B3` 
               }}
             >
-              <span className="w-12 h-[1.5px] bg-current mr-3 opacity-60" />
-              <span className="font-bold mr-1 text-[11px]">{activeEvent.num}</span>
-              <span className="text-base font-light">]</span>
+              {/* Glowing Horizontal Line from the dial to the bracket */}
+              <div 
+                className="h-[1.5px] transition-all duration-500 w-[182px] lg:w-[274px]" 
+                style={{ 
+                  backgroundColor: activeEvent.accentColor,
+                  boxShadow: `0 0 8px ${activeEvent.accentColor}, 0 0 15px ${activeEvent.accentColor}`,
+                  opacity: 0.75
+                }}
+              />
+              
+              {/* The bracket ] enclosing the number */}
+              <div className="flex items-center justify-center font-bold text-sm ml-1.5 select-none opacity-90">
+                ]
+              </div>
             </div>
 
             {/* Vertical translating menu (no scrollbar glitches) */}
@@ -335,7 +546,7 @@ export default function EventHub() {
                     <button
                       key={e.id}
                       onClick={() => setActiveIndex(idx)}
-                      className="w-full h-[76px] flex items-center pl-[200px] pr-4 cursor-pointer select-none transition-all duration-500 focus:outline-none"
+                      className="w-full h-[84px] flex items-center pl-12 lg:pl-20 pr-4 cursor-pointer select-none transition-all duration-500 focus:outline-none"
                       style={{
                         opacity,
                         transform: `scale(${scale})`,
@@ -343,8 +554,14 @@ export default function EventHub() {
                         transformOrigin: "left center"
                       }}
                     >
+                      {/* Event Number - translates vertically, sitting to the left of the fixed bracket */}
+                      <span className="font-mono text-xs w-8 text-right mr-4 lg:mr-6 transition-colors duration-300 text-gray-400">
+                        {e.num}
+                      </span>
+
+                      {/* Event Title - starts right after the bracket space */}
                       <span 
-                        className={`font-switzer font-bold tracking-[0.2em] text-lg sm:text-xl lg:text-2xl uppercase transition-colors duration-300 ${
+                        className={`font-switzer font-bold tracking-[0.2em] text-xl sm:text-2xl lg:text-3xl uppercase transition-colors duration-300 ${
                           isActive ? "text-white" : "text-gray-500 hover:text-gray-300"
                         }`}
                         style={isActive ? {
@@ -360,18 +577,24 @@ export default function EventHub() {
             </div>
 
             {/* Subtle scroll tip */}
-            <div className="absolute bottom-2 left-[200px] font-mono text-[8px] text-gray-500 uppercase tracking-widest pointer-events-none">
+            <div className="absolute bottom-2 left-20 font-mono text-[9px] text-gray-500 uppercase tracking-widest pointer-events-none">
               SCROLL SECTOR / CLICK DIAL TO NAVIGATE
             </div>
           </div>
 
-          {/* Right Column: Smaller Preview Card positioned to the far right */}
-          <div className="col-span-3 flex justify-end w-full lg:pr-12">
+          {/* Right Column: Smaller Preview Card positioned below dial on mobile, right on desktop */}
+          <div className="col-span-1 lg:col-span-6 flex justify-center lg:justify-end w-full lg:pr-12 z-10 mt-8 lg:mt-0">
             <Link 
               href={`/events/${activeEvent.id}`}
-              className="w-full max-w-[350px] h-[460px] rounded-[40px] border border-white/5 relative overflow-hidden shadow-[0_0_50px_rgba(0,0,0,0.75)] bg-[#090b10]/95 group transition-all duration-500 hover:border-white/10"
+              onMouseEnter={() => setIsCardHovered(true)}
+              onMouseLeave={() => setIsCardHovered(false)}
+              className="w-full max-w-[340px] lg:max-w-[360px] h-[400px] lg:h-[480px] rounded-[40px] border relative overflow-hidden bg-[#0a0d14]/95 group transition-all duration-500"
               style={{
-                boxShadow: `0 0 45px ${activeEvent.glowColor}`
+                borderColor: isCardHovered ? `${activeEvent.accentColor}66` : "rgba(255, 255, 255, 0.1)",
+                boxShadow: isCardHovered 
+                  ? `0 0 55px ${activeEvent.accentColor}80, inset 0 0 18px ${activeEvent.accentColor}26` 
+                  : `0 0 45px ${activeEvent.glowColor}, inset 0 0 15px rgba(255,255,255,0.02)`,
+                transform: isCardHovered ? "translateY(-6px)" : "translateY(0px)"
               }}
             >
               
@@ -390,22 +613,22 @@ export default function EventHub() {
                     <img 
                       src={activeEvent.imagePath} 
                       alt={activeEvent.title}
-                      className="w-full h-full object-cover filter brightness-[0.52] contrast-[1.08] transition-transform duration-[12000ms] ease-out scale-105 group-hover:scale-110"
+                      className="w-full h-full object-cover filter brightness-[0.58] contrast-[1.08] transition-transform duration-[12000ms] ease-out scale-105 group-hover:scale-110"
                     />
                     {/* Sunset dark visual overlay gradients */}
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#090b10] via-[#090b10]/20 to-transparent" />
-                    <div className="absolute inset-0 bg-gradient-to-r from-[#090b10]/70 to-[#090b10]/10" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#0a0d14] via-[#0a0d14]/20 to-transparent" />
+                    <div className="absolute inset-0 bg-gradient-to-r from-[#0a0d14]/70 to-[#0a0d14]/10" />
                   </div>
 
                   {/* Dynamic text details in bottom-left corner */}
                   <div className="relative z-10 w-full flex flex-col items-start select-none">
                     {/* Event Name */}
-                    <h3 className="font-switzer font-black text-2xl sm:text-3xl text-white uppercase tracking-wider mb-2 leading-none">
+                    <h3 className="font-switzer font-black text-3xl sm:text-4xl text-white uppercase tracking-wider mb-2 leading-none">
                       {activeEvent.title}
                     </h3>
 
                     {/* Event Description */}
-                    <p className="font-switzer text-gray-400 text-xs sm:text-[13px] leading-relaxed max-w-[280px] font-light">
+                    <p className="font-switzer text-gray-200 text-sm sm:text-base leading-relaxed max-w-[310px] font-normal">
                       {activeEvent.desc}
                     </p>
                   </div>
@@ -416,42 +639,6 @@ export default function EventHub() {
           </div>
 
         </div>
-
-        {/* ========================================================
-            2. MOBILE VIEW: Original Responsive Stacked Grid
-            ======================================================== */}
-        <div className="lg:hidden grid grid-cols-1 md:grid-cols-2 gap-8">
-          {events.map((e) => (
-            <Link 
-              key={e.id}
-              href={`/events/${e.id}`}
-              className="w-full h-[360px] rounded-3xl border border-white/5 relative overflow-hidden flex flex-col justify-end p-8 shadow-md bg-[#090b10]/95 group active:scale-[0.98] transition-all"
-            >
-              <div className="absolute inset-0 z-0 overflow-hidden">
-                <img 
-                  src={e.imagePath} 
-                  alt={e.title}
-                  className="w-full h-full object-cover filter brightness-[0.55] contrast-[1.05]"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#090b10] via-transparent to-transparent" />
-              </div>
-
-              {/* Dynamic text details */}
-              <div className="relative z-10 flex flex-col items-start">
-                <span className="font-stardom text-[8px] tracking-wider uppercase text-gray-400 mb-1">
-                  HERO: {e.hero.toUpperCase()}
-                </span>
-                <h3 className="font-switzer font-bold text-2xl text-white uppercase tracking-wide mb-1 leading-none">
-                  {e.title}
-                </h3>
-                <p className="font-switzer text-gray-400 text-[11px] sm:text-xs leading-relaxed max-w-xs font-light">
-                  {e.desc}
-                </p>
-              </div>
-            </Link>
-          ))}
-        </div>
-
       </div>
     </section>
   );

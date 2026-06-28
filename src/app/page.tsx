@@ -50,7 +50,7 @@ export default function Home() {
         <LandingIntro onComplete={handleIntroComplete} />
       ) : (
         <SmoothScroll>
-          <div className="relative min-h-screen">
+          <div className="relative min-h-screen bg-black">
             {/* Doctor Strange spark mouse trails */}
             <SparksEffect />
             
@@ -63,28 +63,49 @@ export default function Home() {
               
               <main>
                 <Hero />
-                <SectionDivider />
-                <About />
-                <SectionDivider />
-                <EventHub />
-                <SectionDivider />
-                <Sponsors />
-                <SectionDivider />
-                <Schedule />
-                <SectionDivider />
-                <Registration />
-                <SectionDivider />
-                <Team />
-                <SectionDivider />
-                <Gallery />
-                <SectionDivider />
-                <FAQ />
-                <SectionDivider />
-                <Contact />
+                
+                {/* Unified Black Background with Fixed Layered Infinity Stones Gradients */}
+                <div 
+                  className="bg-[#000000] relative z-10 border-t border-white/5 shadow-[0_-20px_50px_rgba(0,0,0,0.65)] overflow-hidden"
+                  style={{
+                    backgroundImage: `
+                      radial-gradient(circle at 15% 20%, rgba(200, 0, 0, 0.2) 0%, transparent 45%),
+                      radial-gradient(circle at 85% 38%, rgba(255, 115, 0, 0.14) 0%, transparent 45%),
+                      radial-gradient(circle at 15% 58%, rgba(147, 51, 234, 0.16) 0%, transparent 45%),
+                      radial-gradient(circle at 85% 78%, rgba(0, 180, 255, 0.15) 0%, transparent 45%),
+                      radial-gradient(circle at 50% 95%, rgba(0, 110, 255, 0.14) 0%, transparent 45%)
+                    `,
+                    backgroundAttachment: "fixed",
+                    backgroundPosition: "center",
+                    backgroundSize: "cover"
+                  }}
+                >
+                  {/* Relative container to keep content above background glows */}
+                  <div className="relative z-10">
+                    <SectionDivider />
+                    <About />
+                    <SectionDivider />
+                    <EventHub />
+                    <SectionDivider />
+                    <Sponsors />
+                    <SectionDivider />
+                    <Schedule />
+                    <SectionDivider />
+                    <Registration />
+                    <SectionDivider />
+                    <Team />
+                    <SectionDivider />
+                    <Gallery />
+                    <SectionDivider />
+                    <FAQ />
+                    <SectionDivider />
+                    <Contact />
+                    
+                    {/* System footer */}
+                    <Footer />
+                  </div>
+                </div>
               </main>
-
-              {/* System footer */}
-              <Footer />
             </div>
           </div>
         </SmoothScroll>

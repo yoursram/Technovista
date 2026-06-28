@@ -258,7 +258,14 @@ export default function EventPage() {
 
   return (
     <SmoothScroll>
-      <div className="relative min-h-screen bg-[#090B10] text-[#E2E8F0] overflow-hidden">
+      <div 
+        className="relative min-h-screen bg-[#090B10] text-[#E2E8F0] overflow-hidden"
+        style={{
+          ["--card-hover-border" as any]: `${event.accentColor}66`,
+          ["--card-hover-glow" as any]: event.glowColor,
+          ["--card-hover-inner" as any]: `${event.accentColor}1a`
+        }}
+      >
         <SparksEffect />
         
         {/* Fullscreen 3D Background */}

@@ -104,18 +104,18 @@ export default function Registration() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
-            className="font-boska text-5xl md:text-7xl font-bold tracking-tight text-white uppercase"
+            className="font-boska text-6xl md:text-8xl font-bold tracking-tight text-gradient-silver uppercase"
           >
             GRID REGISTRATION
           </motion.h2>
-          <p className="font-stardom text-white/70 text-sm uppercase tracking-widest mt-2">
+          <p className="font-stardom text-white/70 text-base uppercase tracking-widest mt-2">
             Secure Your Access Clearance
           </p>
           <div className="w-24 h-1 bg-blue-500 mx-auto mt-4 shadow-[0_0_8px_#2563eb]" />
         </div>
 
         {/* Premium Glass Card Form in Blue Theme */}
-        <div className="glass-panel p-8 md:p-12 rounded-3xl border border-blue-500/20 relative overflow-hidden max-w-2xl mx-auto">
+        <div className="glass-panel p-10 md:p-12 rounded-[32px] border border-blue-500/30 relative overflow-hidden max-w-2xl mx-auto shadow-[0_0_40px_rgba(37,99,235,0.1)] hover:border-blue-500/50 hover:shadow-[0_0_45px_rgba(37,99,235,0.25)] transition-all duration-500">
           {/* Stark details */}
           <div className="absolute top-3 right-4 font-mono text-[9px] text-blue-500/35">
             LOG ENTRY: SECURE_POST
@@ -137,12 +137,12 @@ export default function Registration() {
               >
                 {/* Full Name */}
                 <div className="relative group">
-                  <label className="block text-[10px] font-mono uppercase tracking-widest text-blue-500/60 mb-2 font-bold group-focus-within:text-blue-500">
+                  <label className="block text-xs font-mono uppercase tracking-widest text-blue-500/60 mb-2 font-bold group-focus-within:text-blue-500">
                     Operative Codename (Name)
                   </label>
                   <div className="relative">
-                    <span className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-500 group-focus-within:text-blue-500 transition-colors duration-300">
-                      <RiUserSharedLine className="text-base" />
+                    <span className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 group-focus-within:text-blue-500 transition-colors duration-300">
+                      <RiUserSharedLine className="text-lg" />
                     </span>
                     <input
                       type="text"
@@ -152,19 +152,19 @@ export default function Registration() {
                       onFocus={handleInputFocus}
                       placeholder="e.g. Tony Stark"
                       required
-                      className="w-full pl-11 pr-4 py-3 bg-[#000000]/60 border border-white/5 group-hover:border-white/15 focus:border-blue-500 focus:outline-none rounded-xl text-sm text-white font-switzer tracking-wide shadow-[inset_0_2px_4px_rgba(0,0,0,0.4)] transition-all duration-300 focus:shadow-[0_0_15px_rgba(37,99,235,0.08)]"
+                      className="w-full pl-12 pr-4 py-3.5 bg-[#000000]/60 border border-white/10 group-hover:border-white/20 focus:border-blue-500 focus:outline-none rounded-xl text-base text-white font-switzer tracking-wide shadow-[inset_0_2px_4px_rgba(0,0,0,0.4)] transition-all duration-300 focus:shadow-[0_0_15px_rgba(37,99,235,0.08)]"
                     />
                   </div>
                 </div>
 
                 {/* Email Address */}
                 <div className="relative group">
-                  <label className="block text-[10px] font-mono uppercase tracking-widest text-blue-500/60 mb-2 font-bold group-focus-within:text-blue-500">
+                  <label className="block text-xs font-mono uppercase tracking-widest text-blue-500/60 mb-2 font-bold group-focus-within:text-blue-500">
                     Comms Vector (Email)
                   </label>
                   <div className="relative">
-                    <span className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-500 group-focus-within:text-blue-500 transition-colors duration-300">
-                      <RiMailLine className="text-base" />
+                    <span className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 group-focus-within:text-blue-500 transition-colors duration-300">
+                      <RiMailLine className="text-lg" />
                     </span>
                     <input
                       type="email"
@@ -174,19 +174,19 @@ export default function Registration() {
                       onFocus={handleInputFocus}
                       placeholder="e.g. ironman@stark.com"
                       required
-                      className="w-full pl-11 pr-4 py-3 bg-[#000000]/60 border border-white/5 group-hover:border-white/15 focus:border-blue-500 focus:outline-none rounded-xl text-sm text-white font-switzer tracking-wide shadow-[inset_0_2px_4px_rgba(0,0,0,0.4)] transition-all duration-300 focus:shadow-[0_0_15px_rgba(37,99,235,0.08)]"
+                      className="w-full pl-12 pr-4 py-3.5 bg-[#000000]/60 border border-white/10 group-hover:border-white/20 focus:border-blue-500 focus:outline-none rounded-xl text-base text-white font-switzer tracking-wide shadow-[inset_0_2px_4px_rgba(0,0,0,0.4)] transition-all duration-300 focus:shadow-[0_0_15px_rgba(37,99,235,0.08)]"
                     />
                   </div>
                 </div>
 
                 {/* College / Institution */}
                 <div className="relative group">
-                  <label className="block text-[10px] font-mono uppercase tracking-widest text-blue-500/60 mb-2 font-bold group-focus-within:text-blue-500">
+                  <label className="block text-xs font-mono uppercase tracking-widest text-blue-500/60 mb-2 font-bold group-focus-within:text-blue-500">
                     HQ Base Node (College)
                   </label>
                   <div className="relative">
-                    <span className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-500 group-focus-within:text-blue-500 transition-colors duration-300">
-                      <RiBuilding4Line className="text-base" />
+                    <span className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 group-focus-within:text-blue-500 transition-colors duration-300">
+                      <RiBuilding4Line className="text-lg" />
                     </span>
                     <input
                       type="text"
@@ -196,19 +196,19 @@ export default function Registration() {
                       onFocus={handleInputFocus}
                       placeholder="e.g. Stark Institute of Tech"
                       required
-                      className="w-full pl-11 pr-4 py-3 bg-[#000000]/60 border border-white/5 group-hover:border-white/15 focus:border-blue-500 focus:outline-none rounded-xl text-sm text-white font-switzer tracking-wide shadow-[inset_0_2px_4px_rgba(0,0,0,0.4)] transition-all duration-300 focus:shadow-[0_0_15px_rgba(37,99,235,0.08)]"
+                      className="w-full pl-12 pr-4 py-3.5 bg-[#000000]/60 border border-white/10 group-hover:border-white/20 focus:border-blue-500 focus:outline-none rounded-xl text-base text-white font-switzer tracking-wide shadow-[inset_0_2px_4px_rgba(0,0,0,0.4)] transition-all duration-300 focus:shadow-[0_0_15px_rgba(37,99,235,0.08)]"
                     />
                   </div>
                 </div>
 
                 {/* Phone Number */}
                 <div className="relative group">
-                  <label className="block text-[10px] font-mono uppercase tracking-widest text-blue-500/60 mb-2 font-bold group-focus-within:text-blue-500">
+                  <label className="block text-xs font-mono uppercase tracking-widest text-blue-500/60 mb-2 font-bold group-focus-within:text-blue-500">
                     Hologram Terminal ID (Phone)
                   </label>
                   <div className="relative">
-                    <span className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-500 group-focus-within:text-blue-500 transition-colors duration-300">
-                      <RiPhoneLine className="text-base" />
+                    <span className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 group-focus-within:text-blue-500 transition-colors duration-300">
+                      <RiPhoneLine className="text-lg" />
                     </span>
                     <input
                       type="tel"
@@ -218,25 +218,25 @@ export default function Registration() {
                       onFocus={handleInputFocus}
                       placeholder="e.g. +91 98765 43210"
                       required
-                      className="w-full pl-11 pr-4 py-3 bg-[#000000]/60 border border-white/5 group-hover:border-white/15 focus:border-blue-500 focus:outline-none rounded-xl text-sm text-white font-switzer tracking-wide shadow-[inset_0_2px_4px_rgba(0,0,0,0.4)] transition-all duration-300 focus:shadow-[0_0_15px_rgba(37,99,235,0.08)]"
+                      className="w-full pl-12 pr-4 py-3.5 bg-[#000000]/60 border border-white/10 group-hover:border-white/20 focus:border-blue-500 focus:outline-none rounded-xl text-base text-white font-switzer tracking-wide shadow-[inset_0_2px_4px_rgba(0,0,0,0.4)] transition-all duration-300 focus:shadow-[0_0_15px_rgba(37,99,235,0.08)]"
                     />
                   </div>
                 </div>
 
                 {/* Target Mission Hub Selection */}
                 <div className="relative group">
-                  <label className="block text-[10px] font-mono uppercase tracking-widest text-blue-500/60 mb-2 font-bold group-focus-within:text-blue-500">
+                  <label className="block text-xs font-mono uppercase tracking-widest text-blue-500/60 mb-2 font-bold group-focus-within:text-blue-500">
                     Select Mission Vector
                   </label>
                   <div className="relative">
-                    <span className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-500 group-focus-within:text-blue-500 transition-colors duration-300">
-                      <RiCompassLine className="text-base" />
+                    <span className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 group-focus-within:text-blue-500 transition-colors duration-300">
+                      <RiCompassLine className="text-lg" />
                     </span>
                     <select
                       name="mission"
                       value={formData.mission}
                       onChange={handleChange}
-                      className="w-full pl-11 pr-4 py-3 bg-[#000000] border border-white/5 group-hover:border-white/15 focus:border-blue-500 focus:outline-none rounded-xl text-sm text-white font-switzer tracking-wide appearance-none shadow-[inset_0_2px_4px_rgba(0,0,0,0.4)] transition-all duration-300 focus:shadow-[0_0_15px_rgba(37,99,235,0.08)]"
+                      className="w-full pl-12 pr-4 py-3.5 bg-[#000000] border border-white/10 group-hover:border-white/20 focus:border-blue-500 focus:outline-none rounded-xl text-base text-white font-switzer tracking-wide appearance-none shadow-[inset_0_2px_4px_rgba(0,0,0,0.4)] transition-all duration-300 focus:shadow-[0_0_15px_rgba(37,99,235,0.08)]"
                     >
                       <option value="hackathon">Stark Hackathon (Iron Man)</option>
                       <option value="ml-challenge">Mystic AI Quest (Doctor Strange)</option>
@@ -256,10 +256,10 @@ export default function Registration() {
                   
                   {isPoweringUp && (
                     <div className="w-full mb-3 flex flex-col items-center">
-                      <span className="font-mono text-[9px] text-blue-500 tracking-widest animate-pulse">
+                      <span className="font-mono text-[10px] text-blue-500 tracking-widest animate-pulse">
                         CHARGING ARC CORE ... {powerLevel}%
                       </span>
-                      <div className="w-48 h-1 bg-white/5 rounded-full mt-1.5 overflow-hidden border border-white/5">
+                      <div className="w-48 h-1.5 bg-white/5 rounded-full mt-1.5 overflow-hidden border border-white/5">
                         <div 
                           className="h-full bg-blue-400 shadow-[0_0_8px_#2563eb]" 
                           style={{ width: `${powerLevel}%` }}
@@ -326,16 +326,16 @@ export default function Registration() {
                 <h3 className="font-boska text-4xl font-extrabold text-blue-500 mb-2 uppercase tracking-wide text-glow-cyan">
                   ACCESS GRANTED
                 </h3>
-                <p className="font-stardom text-white/70 text-sm uppercase tracking-widest mb-6">
+                <p className="font-stardom text-white/70 text-base uppercase tracking-widest mb-6">
                   Dossier Database Entry Confirmed
                 </p>
-                <p className="font-switzer text-gray-400 text-sm max-w-md mx-auto leading-relaxed mb-8">
-                  Operative **{formData.name}** has been assigned to operations **{formData.mission.toUpperCase()}**. Coordinates and briefing parameters have been sent to **{formData.email}**. Stand by for deployment.
+                <p className="font-switzer text-gray-300 text-base max-w-md mx-auto leading-relaxed mb-8">
+                  Operative **{formData.name}** has been assigned to operations **{formData.mission.toUpperCase()}**. Confirmation sent to **{formData.email}**. Stand by for deployment.
                 </p>
 
                 <button
                   onClick={handleReset}
-                  className="px-6 py-2.5 rounded-full border border-gray-600 hover:border-blue-500 text-xs font-stardom tracking-widest text-gray-400 hover:text-blue-500 hover:shadow-[0_0_12px_rgba(37,99,235,0.2)] transition-all duration-300"
+                  className="px-8 py-3 rounded-full border border-gray-600 hover:border-blue-500 text-xs font-stardom tracking-widest text-gray-400 hover:text-blue-500 hover:shadow-[0_0_12px_rgba(37,99,235,0.2)] transition-all duration-300"
                 >
                   Register New Agent
                 </button>
